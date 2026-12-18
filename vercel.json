@@ -1,10 +1,4 @@
 {
-  "buildCommand": "hugo --environment production --minify --baseURL https://landonblue.cn/",
-  "outputDirectory": "public",
-  "framework": "hugo",
-  "build": {
-    "env": {
-      "HUGO_VERSION": "0.162.1"
-    }
-  }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs"
 }

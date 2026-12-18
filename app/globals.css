@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* 让 Tailwind 的 dark: 变体跟随 next-themes 的 data-theme 属性 */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* 正文图片自适应（Markdown 内容里的图片） */
+.typography-prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* HeroUI 的 prose 未定义段落/标题外边距，补齐垂直节奏 */
+.typography-prose p {
+  margin-block: calc(var(--spacing) * 4);
+}
+.typography-prose h1,
+.typography-prose h2,
+.typography-prose h3,
+.typography-prose h4,
+.typography-prose h5,
+.typography-prose h6 {
+  margin-block: calc(var(--spacing) * 6) calc(var(--spacing) * 3);
+}
+.typography-prose > :first-child,
+.typography-prose > div > :first-child {
+  margin-block-start: 0;
+}
+.typography-prose h2 {
+  border-bottom: 1px solid var(--separator);
+  padding-bottom: calc(var(--spacing) * 2);
+}
+
+/* Markdown 表格排版 */
+.typography-prose table {
+  width: 100%;
+  margin-block: calc(var(--spacing) * 4);
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.typography-prose th,
+.typography-prose td {
+  border: 1px solid var(--border);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  text-align: start;
+}
+.typography-prose th {
+  background-color: var(--default);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 代码高亮配色（使用主题变量，明暗模式自适应） */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-name {
+  color: var(--accent);
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-template-tag {
+  color: var(--success);
+}
+.hljs-comment,
+.hljs-quote,
+.hljs-meta {
+  color: var(--muted);
+  font-style: italic;
+}
+.hljs-title,
+.hljs-function,
+.hljs-section,
+.hljs-type,
+.hljs-class .hljs-title {
+  color: var(--warning);
+}
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-attr,
+.hljs-attribute,
+.hljs-selector-attr,
+.hljs-selector-class {
+  color: var(--link);
+}

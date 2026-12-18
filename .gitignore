@@ -1,5 +1,13 @@
-# Hugo
-/public/
+# Next.js
+/node_modules
+/.next/
+/out/
+/next-env.d.ts
+*.tsbuildinfo
+.vercel
+.env*.local
+
+# Hugo (legacy)
 /resources/
 /.hugo_build.lock
 
@@ -15,8 +23,5 @@ Thumbs.db
 
 # Logs
 *.log
-
-# Node (if any)
-/node_modules/
 
 /.workbuddy
