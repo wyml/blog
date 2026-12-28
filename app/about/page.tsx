@@ -72,17 +72,18 @@ export default async function AboutPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex items-center gap-4">
+      <header className="about-heading">
         <Image
           src="/images/avatar.png"
           alt={`${about.title} 的头像`}
-          width={72}
-          height={72}
-          className="rounded-full"
+          width={112}
+          height={112}
+          className="about-avatar"
           priority
         />
         <div className="flex flex-col gap-1">
-          <Typography.Heading level={1}>{about.title}</Typography.Heading>
+          <div className="field-kicker"><span className="signal-dot" /> ABOUT / 关于</div>
+          <h1>{about.title}<span>.</span></h1>
           {about.subtitle && (
             <Typography.Paragraph color="muted">
               {about.subtitle}
@@ -97,17 +98,18 @@ export default async function AboutPage() {
         </Typography.Prose>
       )}
 
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {sectionHtml.map(({ title, html }) => {
+      <section className="about-sections">
+        {sectionHtml.map(({ title, html }, index) => {
           const Icon = SECTION_ICONS[title] ?? DocumentTextIcon;
           return (
-            <Card key={title}>
+            <Card key={title} className="about-section">
               <Card.Header>
                 <div className="flex items-center gap-2">
                   <span className="flex size-8 items-center justify-center rounded-full bg-accent/10 text-accent">
                     <Icon className="size-4" aria-hidden="true" />
                   </span>
                   <Card.Title>{title}</Card.Title>
+                  <span className="about-section-number">{String(index + 1).padStart(2, "0")}</span>
                 </div>
               </Card.Header>
               <Card.Content>

@@ -38,19 +38,20 @@ export default async function TagPage({
         全部标签
       </Link>
 
-      <header className="flex flex-col gap-2">
-        <div className="flex items-center gap-2.5">
+      <header className="archive-header">
+        <div className="field-kicker">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
             <TagIcon className="size-5" aria-hidden="true" />
           </span>
-          <Typography.Heading level={1}>{tag}</Typography.Heading>
+          标签 / TAG
         </div>
+        <h1>{tag}<span>.</span></h1>
         <Typography.Paragraph color="muted">
           共 {posts.length} 篇相关文章
         </Typography.Paragraph>
       </header>
 
-      <div className="flex flex-col gap-4">
+      <div className="journal-list">
         {posts.map((post) => (
           <PostCard key={post.slug} post={post} />
         ))}

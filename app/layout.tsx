@@ -21,13 +21,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="zh-CN" suppressHydrationWarning className="h-full antialiased">
       <body className="flex min-h-full flex-col">
-        <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem>
           <SiteNav />
-          <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
+          <main id="main-content" className="site-main">
             {children}
           </main>
-          <footer className="border-t border-separator bg-surface/50">
-            <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8 sm:flex-row sm:items-start sm:justify-between">
+          <footer className="site-footer">
+            <div className="footer-inner flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex max-w-xs flex-col gap-2">
                 <Link href="/" className="flex items-center gap-2 font-semibold">
                   <Image
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     height={28}
                     className="rounded-full"
                   />
-                  {site.title}
+                  <span>LANDONBLUE <span className="footer-slash">/</span> {site.title}</span>
                 </Link>
                 <p className="text-sm leading-relaxed text-muted">
                   {site.description}
@@ -78,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </div>
               </div>
             </div>
-            <div className="mx-auto flex w-full max-w-4xl flex-wrap items-center gap-x-2.5 gap-y-1 px-4 pb-6 text-xs text-muted">
+            <div className="footer-legal flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted">
               <span>
                 © {new Date().getFullYear()} {site.title} · 思考 · 记录 · 分享
               </span>

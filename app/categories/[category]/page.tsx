@@ -38,19 +38,20 @@ export default async function CategoryPage({
         全部分类
       </Link>
 
-      <header className="flex flex-col gap-2">
-        <div className="flex items-center gap-2.5">
+      <header className="archive-header">
+        <div className="field-kicker">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
             <FolderIcon className="size-5" aria-hidden="true" />
           </span>
-          <Typography.Heading level={1}>{category}</Typography.Heading>
+          分类 / CATEGORY
         </div>
+        <h1>{category}<span>.</span></h1>
         <Typography.Paragraph color="muted">
           共 {posts.length} 篇相关文章
         </Typography.Paragraph>
       </header>
 
-      <div className="flex flex-col gap-4">
+      <div className="journal-list">
         {posts.map((post) => (
           <PostCard key={post.slug} post={post} />
         ))}

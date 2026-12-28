@@ -93,7 +93,7 @@ export default async function PostPage({
   const older = index < posts.length - 1 ? posts[index + 1] : undefined;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="reading-page">
       <PostJsonLd post={post} />
 
       <nav
@@ -114,9 +114,10 @@ export default async function PostPage({
         <span className="line-clamp-1 text-foreground/70">{post.title}</span>
       </nav>
 
-      <article className="flex flex-col gap-6">
-        <header className="flex flex-col gap-3">
-          <Typography.Heading level={1}>{post.title}</Typography.Heading>
+      <article className="reading-article">
+        <header className="reading-header">
+          <div className="field-kicker"><span className="signal-dot" /> FIELD NOTE / 正文</div>
+          <h1>{post.title}</h1>
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span aria-hidden="true">·</span>
@@ -138,15 +139,15 @@ export default async function PostPage({
         <div
           className={
             hasToc
-              ? "grid gap-8 lg:grid-cols-[minmax(0,1fr)_15rem]"
-              : "flex flex-col gap-6"
+              ? "reading-grid"
+              : "reading-single"
           }
         >
           {hasToc && (
             <aside className="min-w-0 lg:order-2">
               <nav
                 aria-label="目录"
-                className="rounded-lg border border-separator p-4 lg:sticky lg:top-24"
+                className="reading-toc"
               >
                 <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-muted">
                   <ListBulletIcon className="size-4" aria-hidden="true" />
@@ -165,7 +166,7 @@ export default async function PostPage({
             </aside>
           )}
 
-          <div className="flex min-w-0 flex-col gap-6 lg:order-1">
+          <div className="reading-body">
             <Typography.Prose>
               <div dangerouslySetInnerHTML={{ __html: html }} />
             </Typography.Prose>
@@ -187,7 +188,7 @@ export default async function PostPage({
 
         <nav
           aria-label="文章导航"
-          className="grid gap-4 border-t border-separator pt-6 sm:grid-cols-2"
+          className="reading-next grid gap-4 sm:grid-cols-2"
         >
           {older ? (
             <Link

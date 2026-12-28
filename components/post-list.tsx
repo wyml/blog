@@ -11,7 +11,7 @@ interface PostListProps {
 
 export function PostList({ posts, current, totalPages, basePath }: PostListProps) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="journal-list">
       {posts.map((post) => (
         <PostCard key={post.slug} post={post} />
       ))}
