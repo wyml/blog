@@ -1,9 +1,29 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 import { PostCard } from "@/components/post-card";
+import { SocialLinks } from "@/components/social-links";
 import { getAllCategories, getAllTags, getPostsPage, getPublishedPosts, formatDate } from "@/lib/posts";
 import { site } from "@/lib/site";
+
+const coverUrl = "https://www.landonblue.cn/images/landonblue-cover.jpg";
+
+export const metadata: Metadata = {
+  openGraph: {
+    type: "website",
+    title: "蓝顿 · LANDONBLUE",
+    description: site.description,
+    url: "https://www.landonblue.cn/",
+    images: [{ url: coverUrl, alt: "蓝顿的蓝色手记封面" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "蓝顿 · LANDONBLUE",
+    description: site.description,
+    images: [coverUrl],
+  },
+};
 
 export default function HomePage() {
   const { posts } = getPostsPage(1, 7);
@@ -23,29 +43,21 @@ export default function HomePage() {
             <Link href="/posts/" className="action-primary">进入档案 <ArrowRightIcon aria-hidden="true" /></Link>
             <Link href="/about/" className="action-text">认识蓝顿 <ArrowUpRightIcon aria-hidden="true" /></Link>
           </div>
+          <div className="hero-social">
+            <span className="social-caption">FIND ME / 社交媒体</span>
+            <SocialLinks />
+          </div>
         </div>
         <div className="hero-plate" aria-hidden="true">
           <div className="plate-head"><span>LB / FIG. 01</span><span>THE BLUE FIELD</span></div>
-          <svg className="plate-art" viewBox="0 0 320 262" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="field-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="currentColor" strokeOpacity=".12" strokeWidth=".65"/></pattern>
-              <clipPath id="field-clip"><circle cx="160" cy="128" r="96"/></clipPath>
-            </defs>
-            <rect x="0" y="0" width="320" height="262" fill="url(#field-grid)"/>
-            <path d="M160 4v248M30 128h260" stroke="currentColor" strokeOpacity=".25" strokeDasharray="3 5"/>
-            <circle cx="160" cy="128" r="108" stroke="currentColor" strokeOpacity=".32"/>
-            <circle cx="160" cy="128" r="96" fill="currentColor" fillOpacity=".10" stroke="currentColor" strokeWidth="1.1"/>
-            <g clipPath="url(#field-clip)" stroke="currentColor" strokeWidth="1.15">
-              {Array.from({length: 14}, (_, i) => <path key={i} d={`M-20 ${26+i*17} Q 78 ${-22+i*17}, 160 ${68+i*8} T 340 ${32+i*17}`} strokeOpacity={.45+i*.025}/>)}
-              <ellipse cx="160" cy="128" rx="42" ry="96" transform="rotate(-34 160 128)" strokeOpacity=".6"/>
-            </g>
-            <ellipse cx="160" cy="128" rx="144" ry="49" transform="rotate(-27 160 128)" stroke="currentColor" strokeWidth="1.15"/>
-            <circle cx="286" cy="64" r="5" fill="#f6e568" stroke="currentColor"/>
-            <path d="M22 218v20h20M298 24V4h-20" stroke="currentColor" strokeOpacity=".75"/>
-            <circle cx="160" cy="128" r="4" fill="currentColor"/>
-            <text x="13" y="16" fill="currentColor" opacity=".7" fontSize="8" fontFamily="monospace">OBSERVE</text>
-            <text x="250" y="253" fill="currentColor" opacity=".7" fontSize="8" fontFamily="monospace">EXPLORE</text>
-          </svg>
+          <Image
+            src="/images/landonblue-cover.jpg"
+            alt=""
+            fill
+            sizes="(max-width: 690px) 100vw, 1000px"
+            className="plate-cover"
+            priority
+          />
           <div className="plate-foot"><span>思考 / 记录 / 分享</span><span>∞</span></div>
         </div>
       </section>

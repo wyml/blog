@@ -383,3 +383,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--field-blue); ou
   .about-heading { gap: 15px; padding: 20px 0; }
   .about-sections { grid-template-columns: 1fr; gap: 14px; }
 }
+
+/* Personal cover and shared social identities */
+.hero-social { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+.social-caption { color: var(--field-muted); font: 600 10px/1.5 var(--field-mono); letter-spacing: .07em; }
+.social-links { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.social-links li { display: flex; }
+.social-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--field-ink); text-decoration: none; font-size: 12px; white-space: nowrap; }
+.social-links--inline a { border: 1px solid var(--field-rule); padding: 7px 10px; min-height: 36px; }
+.social-links--inline a:hover { color: var(--field-blue); border-color: var(--field-blue); background: var(--field-blue-soft); }
+.social-icon { width: 16px; height: 16px; flex-shrink: 0; }
+.zhihu-icon { display: grid; place-items: center; font-family: var(--field-font); font-size: 13px; font-weight: 800; line-height: 1; }
+.social-arrow { width: 11px; height: 11px; color: var(--field-blue); opacity: .8; margin-left: 2px; }
+.social-links--vertical { flex-direction: column; gap: 8px; }
+.social-links--vertical a { color: var(--field-muted); font-size: 14px; }
+.social-links--vertical a:hover { color: var(--field-blue); }
+.about-social { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.hero-plate { min-height: 410px; min-width: 0; width: 100%; isolation: isolate; }
+.plate-cover { object-fit: cover; object-position: center; z-index: -2; }
+.hero-plate::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5,23,65,.65), transparent 24%, transparent 75%, rgba(5,23,65,.74)); pointer-events: none; }
+.plate-head,.plate-foot { position: relative; z-index: 1; text-shadow: 0 1px 3px #06153d; }
+@media(max-width:690px) {
+  .hero-social { margin-top: 20px; }
+  .hero-plate { min-height: 250px; aspect-ratio: auto; }
+}

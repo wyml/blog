@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RssIcon } from "@heroicons/react/24/outline";
 import { ThemeProvider } from "next-themes";
-import { GithubIcon } from "@/components/github-icon";
+import { SocialLinks } from "@/components/social-links";
 import { SiteNav } from "@/components/site-nav";
 import { beian, site } from "@/lib/site";
 import "./globals.css";
@@ -66,15 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     <RssIcon className="size-4" aria-hidden="true" />
                     RSS 订阅
                   </a>
-                  <a
-                    href={site.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-foreground"
-                  >
-                    <GithubIcon className="size-4" />
-                    GitHub
-                  </a>
+                  <SocialLinks layout="vertical" />
                 </div>
               </div>
             </div>

@@ -5,7 +5,11 @@ export const site = {
   heroTitle: "思考·记录·分享",
   heroDesc:
     "一个热爱技术、热爱生活的普通人的小天地。这里记录着代码、学习、潜水与生活的点点滴滴。",
-  github: "https://github.com/wyml",
+  socials: [
+    { id: "x", label: "X", handle: "@JiabinLan", url: "https://x.com/JiabinLan" },
+    { id: "github", label: "GitHub", handle: "wyml", url: "https://github.com/wyml" },
+    { id: "zhihu", label: "知乎", handle: "知乎主页", url: "https://www.zhihu.com/people/shi-zai-bei-lin" },
+  ],
   nav: [
     { href: "/", label: "首页" },
     { href: "/posts/", label: "文章" },

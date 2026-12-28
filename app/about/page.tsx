@@ -13,6 +13,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { Card, Typography } from "@heroui/react";
 import { renderMarkdown } from "@/lib/markdown";
+import { SocialLinks } from "@/components/social-links";
 import { getAboutPage } from "@/lib/posts";
 
 export const metadata: Metadata = {
@@ -91,6 +92,11 @@ export default async function AboutPage() {
           )}
         </div>
       </header>
+
+      <div className="about-social">
+        <span className="social-caption">FIND ME / 社交媒体</span>
+        <SocialLinks />
+      </div>
 
       {intro && (
         <Typography.Prose>
