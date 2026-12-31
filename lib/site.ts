@@ -2,6 +2,8 @@ export const site = {
   title: "蓝顿",
   description: "蓝顿的个人博客，记录技术探索、生活感悟与成长轨迹",
   url: "https://landonblue.cn",
+  // Public production links for posters, including previews.
+  shareOrigin: "https://www.landonblue.cn",
   heroTitle: "思考·记录·分享",
   heroDesc:
     "一个热爱技术、热爱生活的普通人的小天地。这里记录着代码、学习、潜水与生活的点点滴滴。",

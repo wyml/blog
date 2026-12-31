@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { RssIcon } from "@heroicons/react/24/outline";
@@ -15,6 +15,22 @@ export const metadata: Metadata = {
     template: `%s - ${site.title}`,
   },
   description: site.description,
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/favicon-16x16.png?v=2", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png?v=2", sizes: "48x48", type: "image/png" },
+      { url: "/favicon.svg?v=2", sizes: "any", type: "image/svg+xml" },
+    ],
+    apple: { url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" },
+  },
+  manifest: "/site.webmanifest?v=2",
+  appleWebApp: { title: site.title },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#123ea4",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

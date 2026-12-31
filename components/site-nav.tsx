@@ -15,7 +15,7 @@ export function SiteNav() {
       <a className="skip-link" href="#main-content">跳至正文</a>
       <nav className="site-nav" aria-label="主导航">
         <Link href="/" className="site-brand" aria-label={`${site.title} 首页`}>
-          <span className="brand-mark" aria-hidden="true">L<span>B</span><i /></span>
+          <span className="brand-mark" aria-hidden="true" />
           <span className="brand-name">蓝顿<span>LANDONBLUE</span></span>
         </Link>
         <div className="nav-right">

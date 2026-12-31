@@ -16,6 +16,7 @@ import {
   safeDecode,
 } from "@/lib/posts";
 import { site } from "@/lib/site";
+import { PostShare } from "@/components/post-share";
 
 export function generateStaticParams() {
   return getPublishedPosts().map((post) => ({ slug: post.slug }));
@@ -133,6 +134,15 @@ export default async function PostPage({
                 </Chip>
               </Link>
             ))}
+            {!post.draft && (
+              <PostShare
+                key={post.slug}
+                title={post.title}
+                summary={post.summary}
+                date={formatDate(post.date)}
+                url={`${site.shareOrigin}/posts/${encodeURIComponent(post.slug)}/`}
+              />
+            )}
           </div>
         </header>
 
